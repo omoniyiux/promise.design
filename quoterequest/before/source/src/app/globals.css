@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+
+  /* ── Brand palette — ported 1:1 from src/tokens/tokens.ts (Figma source of truth) ── */
+  --color-brand-green-50: #f4fbe6;
+  --color-brand-green-400: #aadf33;
+  --color-brand-green-500: #95d700;
+  --color-brand-green-500-alt: #83c341;
+  --color-brand-green-600: #77ac00;
+
+  --color-brand-orange-500: #fc8102;
+  --color-brand-orange-600: #ca6702;
+
+  --color-brand-gray-25: #fcfcfd;
+  --color-brand-gray-50: #f6f7fa;
+  --color-brand-gray-100: #e0e2e7;
+  --color-brand-gray-200: #c2c6ce;
+  --color-brand-gray-400: #858d9d;
+  --color-brand-gray-500: #667085;
+  --color-brand-gray-600: #475467;
+
+  --color-brand-dark-blue: #0a1429;
+  --color-brand-error: #e40000;
+  --color-brand-label-green: #134a18;
+  --color-brand-chip-bg: #b9ec48;
+  --color-brand-chip-border: #a0e700;
+  --color-brand-nav-active: #95d700;
+  --color-brand-nav-inactive: #c2c6ce;
+  --color-brand-gradient-start: #ffffff;
+  --color-brand-gradient-end: #cdff5c;
+
+  /* ── shadcn semantic tokens, mapped onto the brand palette ── */
+  --color-background: #ffffff;
+  --color-foreground: #0a1429;
+  --color-card: #ffffff;
+  --color-card-foreground: #0a1429;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0a1429;
+  --color-primary: #95d700;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f6f7fa;
+  --color-secondary-foreground: #0a1429;
+  --color-muted: #f6f7fa;
+  --color-muted-foreground: #667085;
+  --color-accent: #f4fbe6;
+  --color-accent-foreground: #134a18;
+  --color-destructive: #e40000;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e0e2e7;
+  --color-input: #e0e2e7;
+  --color-ring: #95d700;
+
+  --radius: 0.625rem;
+  --radius-xs: calc(var(--radius) * 0.5);
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: calc(var(--radius) * 0.875);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+
+  /* Dashboard micro-interactions */
+  --animate-fade-up: fade-up 0.35s ease-out both;
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-pop: pop 0.4s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* Safe-area padding for iOS PWA / notches */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
