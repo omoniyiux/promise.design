@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Quote Request",
+    "slug": "newquotemobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/images/app-icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.quoterequest.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/images/app-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.quoterequest.app"
+    },
+    "plugins": [
+      "@react-native-community/datetimepicker",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Quote Request to access your photos to upload business images.",
+          "cameraPermission": "Allow Quote Request to use your camera to take business photos."
+        }
+      ]
+    ]
+  }
+}
